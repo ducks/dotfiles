@@ -29,8 +29,9 @@ export def 'region' [--save] {
 
 export def 'repeat' [--save] {
   let tmp = (mktemp --tmpdir screenshot_XXXXXX.png)
-  if ('~/.cache/last_region.txt' | path exists) {
-    let region = (open ~/.cache/last_region.txt)
+  let region_file = ([$env.HOME '.cache/last_region.txt'] | path join)
+  if ($region_file | path exists) {
+    let region = (open $region_file)
     grim -g $region $tmp
     _screenshot_handle $tmp --save=$save
   } else {
