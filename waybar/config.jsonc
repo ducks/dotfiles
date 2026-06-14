@@ -18,7 +18,21 @@
         // "timezone": "America/New_York",
         "tooltip-format": "<tt>{calendar}</tt>",
         "format": "{:%Y-%m-%d %H:%M:%S}  ",
-        "interval": 1
+        "interval": 1,
+        // Hover the clock to show the calendar, then scroll up/down on it
+        // to page through months. scroll-up = next month (shift_up),
+        // scroll-down = previous month (shift_down).
+        "calendar": {
+            "mode": "month",
+            "on-scroll": 1,
+            "format": {
+                "today": "<b>{}</b>"
+            }
+        },
+        "actions": {
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
     },
     "hyprland/workspaces": {
       "format": "{icon}",
