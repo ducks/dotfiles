@@ -63,3 +63,4 @@ wofi = '~/.config/wofi'
 
 [claude.files]
 'claude/plugins' = '~/.claude/plugins/local'
+'claude/context' = '~/claude/context'
