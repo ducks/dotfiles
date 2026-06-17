@@ -25,3 +25,4 @@ build/
 # nix
 .nix-bundle
 .nix-postgres
+.nix-*
