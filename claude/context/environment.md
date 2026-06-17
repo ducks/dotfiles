@@ -20,11 +20,12 @@
 
 ## Daily Notes System
 
-- Notes are stored in `~/claude-notes/notes/{year}/{date}.md`
+- Notes are stored in `~/claude/notes/{year}/{date}.md`
 - Format: `notes/2026/2026-01-08.md`
-- Context files are in `~/claude-notes/context/`
+- Context files are in `~/claude/context/` (symlinked from
+  `~/dotfiles/claude/context/`, so editing a context file edits dotfiles)
 - Session start hook loads context dir and recent daily notes automatically
-- Hook script: `~/.claude/load-context.sh`
+- Hook script: `~/claude/load-context.sh`
 
 ## Weekly Reports
 
