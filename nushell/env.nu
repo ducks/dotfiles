@@ -88,4 +88,9 @@ $env.PATH = ($env.PATH |
   append ($env.HOME | path join discourse ops bin)
 )
 
-starship init nu | save -f ~/dotfiles/nushell/starship.nu
+# NOTE: do NOT regenerate starship.nu here. `starship init nu` hardcodes the
+# running binary's absolute path (e.g. /usr/bin/starship on Manjaro), which
+# clobbers the portable `^starship` in the committed file on every shell start
+# and breaks on NixOS. The committed starship.nu is a static, portable init.
+# If starship's init format ever changes on upgrade, regenerate once by hand and
+# re-apply the ^starship edit.

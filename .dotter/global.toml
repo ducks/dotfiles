@@ -63,3 +63,4 @@ wofi = '~/.config/wofi'
 
 [claude.files]
 'claude/context' = '~/claude/context'
+'claude/skills' = '~/.claude/skills'
