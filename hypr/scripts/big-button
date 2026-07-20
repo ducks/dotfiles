@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# The Big Button (Keychron Q0 Mini, mapped to F13 -> XF86Tools).
+# Bound in hyprland.conf. This is the stub: prove the chain works, then
+# fill in glory.
+set -euo pipefail
+
+notify-send "🔴 THE BIG BUTTON" "It works." 2>/dev/null || true
