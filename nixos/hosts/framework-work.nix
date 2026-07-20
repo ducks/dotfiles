@@ -53,6 +53,14 @@
   services.udev.extraRules = ''
     # Framework Laptop 16 - LED Matrix
     SUBSYSTEMS=="usb", ATTRS{idVendor}=="32ac", ATTRS{idProduct}=="0020", MODE="0660", TAG+="uaccess"
+
+    # Keychron K6 HE - grant hidraw access so Keychron Launcher
+    # (launcher.keychron.com, uses WebHID) can connect for remapping.
+    # GROUP="input" instead of relying on uaccess: the uaccess ACL wasn't
+    # actually being applied (confirmed via getfacl showing no ACL entry),
+    # so the device stayed root:root 0660 - inaccessible to a non-root user
+    # despite the mode bits looking right.
+    KERNEL=="hidraw*", ATTRS{idVendor}=="3434", MODE="0660", GROUP="input", TAG+="uaccess"
   '';
 
   services.gns3-server.enable = true;
