@@ -23,3 +23,5 @@
 [core]
   editor = nvim
   excludesfile = ~/.config/git/ignore
+[url "discourse:discourse-org/"]
+	insteadOf = https://github.com/discourse-org/
