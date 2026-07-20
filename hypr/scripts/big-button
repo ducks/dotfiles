@@ -1,7 +1,16 @@
 #!/usr/bin/env bash
 # The Big Button (Keychron Q0 Mini, mapped to F13 -> XF86Tools).
-# Bound in hyprland.conf. This is the stub: prove the chain works, then
-# fill in glory.
+# Bound in hyprland.conf.
+#
+# The action runs inside an ephemeral `nix-shell -p`, so the button pulls
+# whatever tools it needs at press-time instead of depending on the system
+# profile. First press after a GC may lag while nix realizes the packages;
+# cached and instant after.
 set -euo pipefail
 
-notify-send "🔴 THE BIG BUTTON" "It works." 2>/dev/null || true
+# Always-on, dependency-free proof of life.
+date '+%Y-%m-%d %H:%M:%S THUNK' >> "${XDG_RUNTIME_DIR:-/tmp}/big-button.log"
+
+# The action: pulls libnotify ephemerally and fires a notification.
+# (Needs a running notification daemon to actually display - see mako/dunst.)
+nix-shell -p libnotify --run 'notify-send "🔴 THE BIG BUTTON" "It works."' &
