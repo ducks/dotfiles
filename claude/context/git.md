@@ -1,5 +1,13 @@
 # Git Preferences
 
+- Use DateVer for personal project releases. The reference repository is
+  `~/dev/date-ver`, with the specification in `DATE-VER.md`. Read it when
+  setting up or changing versioning; preserve existing project-specific
+  formats and compatibility requirements.
+- Keep the primary checkout at `~/dev/$repo` and Git worktrees at
+  `~/dev/$repo-wt/$name`, using a short descriptive worktree name. For example:
+  `~/dev/jakegoldsborough.com` and
+  `~/dev/jakegoldsborough.com-wt/scheduled-posts`.
 - Uses CLI for everything ("I'll go raw")
 - Comfortable with manual repo setup
 - Prefers to create GitHub repos after work hours
