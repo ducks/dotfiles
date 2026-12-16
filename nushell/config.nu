@@ -183,7 +183,8 @@ let light_theme = {
 #     carapace $spans.0 nushell $spans | from json
 # }
 
-let fish_completer = {|spans|
+let fish_completer = {|place|
+    let spans = $place.command
 
     # if the current command is an alias, get it's expansion
     let expanded_alias = (scope aliases | where name == $spans.0 | get -o 0 | get -o expansion)
