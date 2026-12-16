@@ -20,6 +20,9 @@ fonts = '~/.config/fonts'
 'git/ignore' = '~/.config/git/ignore'
 'git/config-personal' = '~/.gitconfig-personal'
 
+[herdr.files]
+'herdr/config.toml' = '~/.config/herdr/config.toml'
+
 [hypr.files]
 hypr = { target = '~/.config/hypr', type = "template" }
 'hypr/files/background.png' = { target = '~/.config/hypr/files/background.png', type = "symbolic" }
