@@ -17,7 +17,7 @@
     dunst
     bibata-cursors
     pamixer
-    greetd.tuigreet
+    tuigreet
     wl-clipboard
     yazi
     kanshi
