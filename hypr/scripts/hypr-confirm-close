@@ -3,6 +3,7 @@
 choice=$(printf "No\nYes" \
   | wofi --dmenu --prompt="Close window?" --lines=5)
 if [ "$choice" = "Yes" ]; then
-  hyprctl dispatch killactive
+  # Hyprland with a Lua config rejects the old syntax, so fall back
+  hyprctl dispatch killactive || hyprctl dispatch 'hl.dsp.window.close()'
 fi
 
