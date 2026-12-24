@@ -81,9 +81,11 @@ $env.NU_PLUGIN_DIRS = [
 ]
 
 # To add entries to PATH (on Windows you might use Path), you can use the following pattern:
+# ~/.volta/bin must come first so the Volta-managed node (fetched from
+# nodejs.org) wins over any nix-channel node when the repo's engines bump.
 $env.PATH = ($env.PATH |
   split row (char esep) |
-  append '~/.volta/bin' |
+  prepend '~/.volta/bin' |
   append ($env.HOME | path join .opencode bin) |
   append ($env.HOME | path join dev rust wezterm target release) |
   append ($env.HOME | path join discourse ops bin)
