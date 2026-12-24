@@ -2,8 +2,8 @@
 
 let
   nix-agent-flake = builtins.fetchTarball {
-    url = "https://github.com/kolide/nix-agent/archive/refs/heads/main.tar.gz";
-    sha256 = "0jda5ic2pbb852aj5pqq4a8c06qbgqm1mhdam1w3h0jvljyjjihp";
+    url = "https://github.com/kolide/nix-agent/archive/faddc6b4250ddf6cdc341b999b7b9b162f874c89.tar.gz";
+    sha256 = "19rcf950kq0slvr2jd7afvzpd9xhlw2glh2yypwzzglwf2hkah9f";
   };
 in
 {
