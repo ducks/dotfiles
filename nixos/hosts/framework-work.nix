@@ -15,6 +15,8 @@
   networking.hostName = "framework-work";
 
   services.gnome.gnome-keyring.enable = true;
+  # Keep programs.ssh.startAgent as the only SSH agent.
+  services.gnome.gcr-ssh-agent.enable = false;
   security.polkit.enable = true;
 
   programs._1password.enable = true;
