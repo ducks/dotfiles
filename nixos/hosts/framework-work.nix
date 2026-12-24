@@ -10,6 +10,7 @@
     ../common/uefi.nix
     ../modules/kolide.nix
     ../modules/led-matrix.nix
+    ../modules/glow.nix
   ];
 
   networking.hostName = "framework-work";
