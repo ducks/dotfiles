@@ -49,6 +49,12 @@
 
   hardware.enableRedistributableFirmware = true;
 
+  # Without this the domain resets to world (00) on every disconnect, which
+  # disables 6 GHz in the middle of roaming to it.
+  boot.extraModprobeConfig = ''
+    options cfg80211 ieee80211_regdom=US
+  '';
+
   # Framework 16 LED Matrix spacers
   services.udev.extraRules = ''
     # Framework Laptop 16 - LED Matrix
